@@ -1,0 +1,51 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://do4y0wo12s3po"]
+
+[ext_resource type="Script" uid="uid://bnotuyh3rx0me" path="res://src/data/enemy_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://chab15vlnnomm" path="res://src/data/hit_location_data.gd" id="2"]
+[ext_resource type="Script" uid="uid://diydfawfcj51b" path="res://src/data/armor_data.gd" id="2_jw7sh"]
+[ext_resource type="Script" uid="uid://c2synnorto25h" path="res://src/data/ai_profile_data.gd" id="3"]
+[ext_resource type="Script" uid="uid://dayo3s4hjcnqa" path="res://src/data/drop_data.gd" id="3_pkenx"]
+[ext_resource type="Script" uid="uid://jcpvujnmq7vr" path="res://src/data/weapon_data.gd" id="4"]
+[ext_resource type="Resource" path="res://content/weapons/heavy_machine_gun.tres" id="5"]
+
+[sub_resource type="Resource" id="Resource_ai"]
+script = ExtResource("3")
+detection_range = 700.0
+patrol_style = 0
+aim_tolerance_degrees = 5.0
+
+[sub_resource type="CircleShape2D" id="Shape_gun"]
+radius = 12.0
+
+[sub_resource type="Resource" id="Resource_hit_gun"]
+script = ExtResource("2")
+id = &"gun"
+display_name = "Gun"
+max_health = 30.0
+hitbox_shape = SubResource("Shape_gun")
+attachment = 1
+on_destroyed = 3
+linked_weapon_mount = &"enemy_mount_0"
+
+[sub_resource type="CircleShape2D" id="Shape_base"]
+radius = 20.0
+
+[sub_resource type="Resource" id="Resource_hit_base"]
+script = ExtResource("2")
+id = &"base"
+display_name = "Base"
+max_health = 50.0
+hitbox_shape = SubResource("Shape_base")
+on_destroyed = 4
+
+[resource]
+script = ExtResource("1")
+id = &"turret"
+display_name = "Turret Emplacement"
+movement_type = 3
+move_speed = 0.0
+turn_speed = 2.0
+hit_locations = Array[ExtResource("2")]([SubResource("Resource_hit_gun"), SubResource("Resource_hit_base")])
+weapons = Array[ExtResource("4")]([ExtResource("5")])
+ai_profile = SubResource("Resource_ai")
+sfx_destroyed = &"turret_destroyed"

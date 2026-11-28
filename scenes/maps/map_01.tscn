@@ -1,0 +1,158 @@
+[gd_scene format=3 uid="uid://coottx37fspn1"]
+
+[ext_resource type="Script" uid="uid://omnejbt1f10c" path="res://src/world/enemy_spawn.gd" id="1"]
+[ext_resource type="Resource" uid="uid://dvxy4bw0u3xw5" path="res://content/enemies/scout_mech.tres" id="2"]
+[ext_resource type="Resource" uid="uid://do4y0wo12s3po" path="res://content/enemies/turret.tres" id="3"]
+[ext_resource type="Script" uid="uid://c2vdbprxoob8t" path="res://src/world/procedural_ground.gd" id="4"]
+[ext_resource type="TileSet" uid="uid://b04vumqxrr4wt" path="res://assets/tilesets/terrain_tileset.tres" id="5"]
+[ext_resource type="Script" uid="uid://d1ia5vlrxd2m2" path="res://src/world/obstacle.gd" id="6"]
+[ext_resource type="Resource" uid="uid://dhgea4es8qb53" path="res://content/obstacles/boulder.tres" id="7"]
+[ext_resource type="Resource" uid="uid://bgohhup70mc7n" path="res://content/obstacles/boulder_small.tres" id="8"]
+[ext_resource type="Resource" uid="uid://n1pmv4f0vjhx" path="res://content/obstacles/tree.tres" id="9"]
+[ext_resource type="Resource" uid="uid://duxlfg436losx" path="res://content/obstacles/supply_crate.tres" id="10"]
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_h"]
+size = Vector2(2304, 64)
+
+[sub_resource type="RectangleShape2D" id="Shape_wall_v"]
+size = Vector2(64, 2304)
+
+[node name="Map01" type="Node2D" unique_id=400505143]
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=550587317]
+tile_set = ExtResource("5")
+script = ExtResource("4")
+
+[node name="NorthWall" type="StaticBody2D" parent="." unique_id=957081864]
+position = Vector2(0, -1056)
+
+[node name="Shape" type="CollisionShape2D" parent="NorthWall" unique_id=2052322098]
+shape = SubResource("Shape_wall_h")
+
+[node name="Visual" type="ColorRect" parent="NorthWall" unique_id=1219094010]
+offset_left = -1152.0
+offset_top = -32.0
+offset_right = 1152.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.16, 0.17, 0.19, 1)
+
+[node name="SouthWall" type="StaticBody2D" parent="." unique_id=2125134349]
+position = Vector2(0, 1056)
+
+[node name="Shape" type="CollisionShape2D" parent="SouthWall" unique_id=1267485818]
+shape = SubResource("Shape_wall_h")
+
+[node name="Visual" type="ColorRect" parent="SouthWall" unique_id=91550515]
+offset_left = -1152.0
+offset_top = -32.0
+offset_right = 1152.0
+offset_bottom = 32.0
+mouse_filter = 2
+color = Color(0.16, 0.17, 0.19, 1)
+
+[node name="WestWall" type="StaticBody2D" parent="." unique_id=2081414337]
+position = Vector2(-1056, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="WestWall" unique_id=393100962]
+shape = SubResource("Shape_wall_v")
+
+[node name="Visual" type="ColorRect" parent="WestWall" unique_id=1493623978]
+offset_left = -32.0
+offset_top = -1152.0
+offset_right = 32.0
+offset_bottom = 1152.0
+mouse_filter = 2
+color = Color(0.16, 0.17, 0.19, 1)
+
+[node name="EastWall" type="StaticBody2D" parent="." unique_id=2030697612]
+position = Vector2(1056, 0)
+
+[node name="Shape" type="CollisionShape2D" parent="EastWall" unique_id=2062841171]
+shape = SubResource("Shape_wall_v")
+
+[node name="Visual" type="ColorRect" parent="EastWall" unique_id=475939126]
+offset_left = -32.0
+offset_top = -1152.0
+offset_right = 32.0
+offset_bottom = 1152.0
+mouse_filter = 2
+color = Color(0.16, 0.17, 0.19, 1)
+
+[node name="Boulder1" type="StaticBody2D" parent="." unique_id=1798018018]
+position = Vector2(300, -180)
+rotation = 0.35
+script = ExtResource("6")
+data = ExtResource("7")
+
+[node name="Boulder2" type="StaticBody2D" parent="." unique_id=283959361]
+position = Vector2(-420, 240)
+rotation = -0.6
+script = ExtResource("6")
+data = ExtResource("8")
+
+[node name="Boulder3" type="StaticBody2D" parent="." unique_id=220901929]
+position = Vector2(650, 500)
+rotation = 1.1
+script = ExtResource("6")
+data = ExtResource("7")
+
+[node name="Boulder4" type="StaticBody2D" parent="." unique_id=1243453653]
+position = Vector2(-700, -600)
+script = ExtResource("6")
+data = ExtResource("8")
+
+[node name="Boulder5" type="StaticBody2D" parent="." unique_id=1937232730]
+position = Vector2(100, 700)
+rotation = -0.25
+script = ExtResource("6")
+data = ExtResource("7")
+
+[node name="Tree1" type="StaticBody2D" parent="." unique_id=521131673]
+position = Vector2(-150, -450)
+script = ExtResource("6")
+data = ExtResource("9")
+
+[node name="Tree2" type="StaticBody2D" parent="." unique_id=1142369968]
+position = Vector2(220, 280)
+script = ExtResource("6")
+data = ExtResource("9")
+
+[node name="Tree3" type="StaticBody2D" parent="." unique_id=1932857912]
+position = Vector2(-550, 100)
+script = ExtResource("6")
+data = ExtResource("9")
+
+[node name="Tree4" type="StaticBody2D" parent="." unique_id=1117256068]
+position = Vector2(780, -250)
+script = ExtResource("6")
+data = ExtResource("9")
+
+[node name="SupplyCrate1" type="StaticBody2D" parent="." unique_id=349742079]
+position = Vector2(-120, 120)
+script = ExtResource("6")
+data = ExtResource("10")
+
+[node name="ScoutSpawn1" type="Marker2D" parent="." unique_id=1176884963]
+position = Vector2(-350, -196)
+rotation = 0.52
+script = ExtResource("1")
+data = ExtResource("2")
+
+[node name="ScoutSpawn2" type="Marker2D" parent="." unique_id=2086833395]
+position = Vector2(500, 350)
+rotation = -2.2
+script = ExtResource("1")
+data = ExtResource("2")
+
+[node name="TurretSpawn1" type="Marker2D" parent="." unique_id=506244803]
+position = Vector2(600, -500)
+rotation = 2.6
+script = ExtResource("1")
+data = ExtResource("3")
+
+[node name="TurretSpawn2" type="Marker2D" parent="." unique_id=18849422]
+position = Vector2(-650, 600)
+rotation = -0.5
+script = ExtResource("1")
+data = ExtResource("3")

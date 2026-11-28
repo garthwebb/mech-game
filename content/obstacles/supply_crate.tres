@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="ObstacleData" format=3 uid="uid://duxlfg436losx"]
+
+[ext_resource type="Script" uid="uid://bbyyjsj6w1eob" path="res://src/data/obstacle_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://dayo3s4hjcnqa" path="res://src/data/drop_data.gd" id="2"]
+[ext_resource type="Resource" path="res://content/pickups/lmg_ammo.tres" id="3"]
+
+[sub_resource type="RectangleShape2D" id="Shape_crate"]
+size = Vector2(36, 36)
+
+[sub_resource type="Resource" id="Resource_drop_ammo"]
+script = ExtResource("2")
+pickup = ExtResource("3")
+
+[resource]
+script = ExtResource("1")
+id = &"supply_crate"
+display_name = "Supply Crate"
+destructible = true
+max_health = 22.0
+collision_shape = SubResource("Shape_crate")
+intact_points = PackedVector2Array(-18, -18, 18, -18, 18, 18, -18, 18)
+intact_color = Color(0.55, 0.42, 0.22, 1)
+destroyed_points = null
+sfx_hit = &"crate_hit"
+sfx_destroyed = &"crate_destroyed"
+drops = Array[ExtResource("2")]([SubResource("Resource_drop_ammo")])

@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="ObstacleData" format=3 uid="uid://n1pmv4f0vjhx"]
+
+[ext_resource type="Script" uid="uid://bbyyjsj6w1eob" path="res://src/data/obstacle_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://dayo3s4hjcnqa" path="res://src/data/drop_data.gd" id="1_16esb"]
+
+[sub_resource type="CircleShape2D" id="Shape_tree"]
+radius = 24.0
+
+[resource]
+script = ExtResource("1")
+id = &"tree"
+display_name = "Tree"
+destructible = true
+max_health = 18.0
+collision_shape = SubResource("Shape_tree")
+intact_points = PackedVector2Array(0, -24, 21, -12, 21, 12, 0, 24, -21, 12, -21, -12)
+intact_color = Color(0.22, 0.38, 0.2, 1)
+destroyed_points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+destroyed_color = Color(0.35, 0.27, 0.18, 1)
+sfx_hit = &"tree_hit"
+sfx_destroyed = &"tree_destroyed"

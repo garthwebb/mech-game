@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="MechData" format=3 uid="uid://bw0wwwhjl3stb"]
+
+[ext_resource type="Script" uid="uid://cpu7s6hisfx1u" path="res://src/data/mount_point_data.gd" id="1_106to"]
+[ext_resource type="Script" uid="uid://chab15vlnnomm" path="res://src/data/hit_location_data.gd" id="2_av8rx"]
+[ext_resource type="Script" uid="uid://cwns6v24s7vix" path="res://src/data/mech_data.gd" id="3_q1714"]
+
+[sub_resource type="Resource" id="Resource_f0oxs"]
+script = ExtResource("1_106to")
+id = &"hull"
+display_name = "Hull Plating"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cr4r6"]
+size = Vector2(18, 18)
+
+[sub_resource type="Resource" id="Resource_osamc"]
+script = ExtResource("2_av8rx")
+id = &"core"
+display_name = "Reactor Core"
+max_health = 40.0
+hitbox_shape = SubResource("RectangleShape2D_cr4r6")
+attachment = 1
+on_destroyed = 4
+
+[sub_resource type="Resource" id="Resource_k2654"]
+script = ExtResource("1_106to")
+id = &"main_mount"
+display_name = "Main Mount"
+offset = Vector2(10, 0)
+
+[resource]
+script = ExtResource("3_q1714")
+id = &"infiltrator"
+display_name = "Infiltrator"
+description = "Fast and agile, but lightly armored and a single weapon.  This mech is good at getting in and out, quickly."
+power_capacity = 80.0
+power_regen = 8.0
+move_speed = 420.0
+turn_speed = 7.0
+legs_turn_speed = 5.5
+base_weight = 20.0
+acceleration = 1900.0
+carry_capacity = 30.0
+weapon_mounts = Array[ExtResource("1_106to")]([SubResource("Resource_k2654")])
+armor_mounts = Array[ExtResource("1_106to")]([SubResource("Resource_f0oxs")])
+hit_locations = Array[ExtResource("2_av8rx")]([SubResource("Resource_osamc")])

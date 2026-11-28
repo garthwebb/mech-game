@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="ArmorData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/armor_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"light_armor"
+display_name = "Light Armor"
+description = "Thin composite plating. Cheap protection that leaves capacity for guns."
+weight = 6.0
+bulk = 0
+armor_points = 40.0
+damage_modifiers = {}
+sfx_hit = &"armor_hit"

@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="WeaponData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://src/data/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"lmg"
+display_name = "Light Machine Gun"
+description = "Reliable kinetic spray. Cheap, light, and hungry for ammo."
+weight = 8.0
+bulk = 0
+resource_type = 0
+energy_per_shot = 0.0
+max_ammo = 400
+ammo_per_shot = 1
+fire_rate = 10.0
+fire_range = 520.0
+spread_degrees = 3.0
+damage = 3.0
+damage_type = 0
+aoe_radius = 0.0
+projectile_speed = 900.0
+sfx_fire = &"lmg_fire"
+sfx_impact = &"kinetic_impact"
+sfx_empty = &"empty_click"

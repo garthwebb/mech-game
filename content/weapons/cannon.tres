@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://m4n7mhs1coft"]
+
+[ext_resource type="Script" uid="uid://jcpvujnmq7vr" path="res://src/data/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"cannon"
+display_name = "Cannon"
+description = "Single heavy shell with splash damage. Slow, devastating, bulky."
+weight = 22.0
+bulk = 2
+max_ammo = 30
+fire_rate = 0.8
+fire_range = 700.0
+spread_degrees = 0.5
+damage = 30.0
+damage_type = 1
+aoe_radius = 48.0
+projectile_speed = 700.0
+sfx_fire = &"cannon_fire"
+sfx_impact = &"explosion"
+sfx_empty = &"empty_click"

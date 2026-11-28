@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://clvjgu2obhm1i"]
+
+[ext_resource type="Script" uid="uid://jcpvujnmq7vr" path="res://src/data/weapon_data.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+id = &"hmg"
+display_name = "Heavy Machine Gun"
+description = "Sustained kinetic fire with real stopping power. Weighs on the servos."
+weight = 14.0
+bulk = 1
+max_ammo = 250
+fire_rate = 7.0
+fire_range = 560.0
+spread_degrees = 2.0
+projectile_speed = 950.0
+sfx_fire = &"hmg_fire"
+sfx_impact = &"kinetic_impact"
+sfx_empty = &"empty_click"

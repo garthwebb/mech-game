@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="WeaponData" format=3 uid="uid://ds7n3nkdcyte7"]
+
+[ext_resource type="Script" uid="uid://jcpvujnmq7vr" path="res://src/data/weapon_data.gd" id="1_swp41"]
+
+[resource]
+script = ExtResource("1_swp41")
+id = &"heavy_laser"
+display_name = "Heavy Laser"
+description = "Highly focused energy beam. Draws heavly from the core; reflective armor can bounce it."
+weight = 14.0
+bulk = 2
+resource_type = 1
+energy_per_shot = 20.0
+ammo_per_shot = 0
+fire_rate = 1.0
+fire_range = 700.0
+damage = 20.0
+damage_type = 2
+aoe_radius = 2.0
+projectile_speed = 0.0
+sfx_fire = &"laser_fire"
+sfx_impact = &"laser_impact"
+sfx_empty = &"power_dry"

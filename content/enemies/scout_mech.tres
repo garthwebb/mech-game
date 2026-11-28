@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3 uid="uid://dvxy4bw0u3xw5"]
+
+[ext_resource type="Script" uid="uid://bnotuyh3rx0me" path="res://src/data/enemy_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://chab15vlnnomm" path="res://src/data/hit_location_data.gd" id="2"]
+[ext_resource type="Script" uid="uid://diydfawfcj51b" path="res://src/data/armor_data.gd" id="2_pv34o"]
+[ext_resource type="Script" uid="uid://c2synnorto25h" path="res://src/data/ai_profile_data.gd" id="3"]
+[ext_resource type="Script" uid="uid://dayo3s4hjcnqa" path="res://src/data/drop_data.gd" id="3_pes0p"]
+[ext_resource type="Script" uid="uid://jcpvujnmq7vr" path="res://src/data/weapon_data.gd" id="4"]
+[ext_resource type="Resource" path="res://content/weapons/light_machine_gun.tres" id="5"]
+[ext_resource type="Resource" path="res://content/pickups/lmg_ammo.tres" id="6"]
+
+[sub_resource type="Resource" id="Resource_ai"]
+script = ExtResource("3")
+preferred_range = 320.0
+flee_health_fraction = 0.25
+
+[sub_resource type="Resource" id="Resource_drop_ammo"]
+script = ExtResource("3_pes0p")
+pickup = ExtResource("6")
+
+[sub_resource type="RectangleShape2D" id="Shape_leg"]
+size = Vector2(18, 8)
+
+[sub_resource type="Resource" id="Resource_hit_left_leg"]
+script = ExtResource("2")
+id = &"left_leg"
+display_name = "Left Leg"
+max_health = 20.0
+hitbox_shape = SubResource("Shape_leg")
+hitbox_offset = Vector2(-2, -14)
+on_destroyed = 1
+
+[sub_resource type="Resource" id="Resource_hit_right_leg"]
+script = ExtResource("2")
+id = &"right_leg"
+display_name = "Right Leg"
+max_health = 20.0
+hitbox_shape = SubResource("Shape_leg")
+hitbox_offset = Vector2(-2, 14)
+on_destroyed = 1
+
+[sub_resource type="RectangleShape2D" id="Shape_core"]
+size = Vector2(20, 18)
+
+[sub_resource type="Resource" id="Resource_hit_core"]
+script = ExtResource("2")
+id = &"core"
+display_name = "Core"
+max_health = 35.0
+hitbox_shape = SubResource("Shape_core")
+attachment = 1
+on_destroyed = 4
+
+[resource]
+script = ExtResource("1")
+id = &"scout_mech"
+display_name = "Scout Mech"
+move_speed = 200.0
+hit_locations = Array[ExtResource("2")]([SubResource("Resource_hit_left_leg"), SubResource("Resource_hit_right_leg"), SubResource("Resource_hit_core")])
+weapons = Array[ExtResource("4")]([ExtResource("5")])
+ai_profile = SubResource("Resource_ai")
+drops = Array[ExtResource("3_pes0p")]([SubResource("Resource_drop_ammo")])
+sfx_destroyed = &"mech_destroyed"

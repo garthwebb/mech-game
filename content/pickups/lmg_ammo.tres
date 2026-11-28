@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="PickupData" format=3 uid="uid://dgv8mn0t420ew"]
+
+[ext_resource type="Script" uid="uid://d0enw56nsi80v" path="res://src/data/pickup_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://7ex52lrh248j" path="res://src/behaviors/pickup/ammo_pickup_behavior.gd" id="2"]
+
+[resource]
+script = ExtResource("1")
+id = &"lmg_ammo"
+display_name = "LMG Ammo Crate"
+behavior_script = ExtResource("2")
+params = {
+"amount": 50,
+"weapon_id": &"lmg"
+}
+sfx_pickup = &"ammo_pickup"

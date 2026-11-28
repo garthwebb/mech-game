@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ObstacleData" format=3 uid="uid://bgohhup70mc7n"]
+
+[ext_resource type="Script" uid="uid://bbyyjsj6w1eob" path="res://src/data/obstacle_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://dayo3s4hjcnqa" path="res://src/data/drop_data.gd" id="1_eh7xn"]
+
+[sub_resource type="RectangleShape2D" id="Shape_boulder_small"]
+size = Vector2(80, 60)
+
+[resource]
+script = ExtResource("1")
+id = &"boulder_small"
+display_name = "Boulder"
+collision_shape = SubResource("Shape_boulder_small")
+intact_points = PackedVector2Array(-40, -30, 40, -30, 40, 30, -40, 30)
+intact_color = Color(0.42, 0.435, 0.463, 1)
+destroyed_points = null

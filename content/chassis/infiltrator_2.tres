@@ -1,0 +1,82 @@
+[gd_resource type="Resource" script_class="MechData" format=3 uid="uid://bwgojftpqtlau"]
+
+[ext_resource type="Script" uid="uid://cpu7s6hisfx1u" path="res://src/data/mount_point_data.gd" id="1_vq5tg"]
+[ext_resource type="Script" uid="uid://chab15vlnnomm" path="res://src/data/hit_location_data.gd" id="2_j4eik"]
+[ext_resource type="Script" uid="uid://cwns6v24s7vix" path="res://src/data/mech_data.gd" id="3_261if"]
+
+[sub_resource type="Resource" id="Resource_evsyy"]
+script = ExtResource("1_vq5tg")
+id = &"hull"
+display_name = "Hull Plating"
+max_bulk = 2
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4xmie"]
+size = Vector2(20, 8)
+
+[sub_resource type="Resource" id="Resource_w6q5f"]
+script = ExtResource("2_j4eik")
+id = &"left_leg"
+display_name = "Left Leg"
+max_health = 30.0
+hitbox_shape = SubResource("RectangleShape2D_4xmie")
+hitbox_offset = Vector2(-2, -18)
+on_destroyed = 1
+
+[sub_resource type="Resource" id="Resource_60sw2"]
+script = ExtResource("2_j4eik")
+id = &"right_leg"
+display_name = "Right Leg"
+max_health = 30.0
+hitbox_shape = SubResource("RectangleShape2D_4xmie")
+hitbox_offset = Vector2(-2, 18)
+on_destroyed = 1
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_v1hfm"]
+size = Vector2(14, 10)
+
+[sub_resource type="Resource" id="Resource_cvjo2"]
+script = ExtResource("2_j4eik")
+id = &"left_pod"
+display_name = "Left Weapon Pod"
+hitbox_shape = SubResource("RectangleShape2D_v1hfm")
+hitbox_offset = Vector2(8, -12)
+attachment = 1
+on_destroyed = 3
+linked_weapon_mount = &"left_pod"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8b75p"]
+size = Vector2(18, 18)
+
+[sub_resource type="Resource" id="Resource_wgb63"]
+script = ExtResource("2_j4eik")
+id = &"core"
+display_name = "Reactor Core"
+max_health = 40.0
+hitbox_shape = SubResource("RectangleShape2D_8b75p")
+hitbox_offset = Vector2(-4, 0)
+attachment = 1
+on_destroyed = 4
+
+[sub_resource type="Resource" id="Resource_vq5tg"]
+script = ExtResource("1_vq5tg")
+display_name = "Left Pod"
+offset = Vector2(-10, 0)
+metadata/_custom_type_script = "uid://cpu7s6hisfx1u"
+
+[resource]
+script = ExtResource("3_261if")
+id = &"infiltrator_2"
+display_name = "Infiltrator 2"
+description = "Fast and agile, but lightly armored and a single weapon.  This mech is good at getting in and out, quickly."
+power_capacity = 80.0
+power_regen = 8.0
+move_speed = 420.0
+turn_speed = 7.0
+legs_turn_speed = 5.5
+base_weight = 20.0
+acceleration = 1900.0
+carry_capacity = 25.0
+weapon_mounts = Array[ExtResource("1_vq5tg")]([SubResource("Resource_vq5tg")])
+armor_mounts = Array[ExtResource("1_vq5tg")]([SubResource("Resource_evsyy")])
+hit_locations = Array[ExtResource("2_j4eik")]([SubResource("Resource_w6q5f"), SubResource("Resource_60sw2"), SubResource("Resource_cvjo2"), SubResource("Resource_wgb63")])
+sfx_footstep = &"mech_step"

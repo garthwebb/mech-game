@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="192" height="64">
+  <!-- tile 0: grass -->
+  <rect x="0" y="0" width="64" height="64" fill="#37472e"/>
+  <circle cx="14" cy="18" r="5" fill="#405038"/>
+  <circle cx="44" cy="40" r="6" fill="#2f3d27"/>
+  <circle cx="30" cy="52" r="4" fill="#405038"/>
+  <circle cx="52" cy="12" r="4" fill="#2f3d27"/>
+
+  <!-- tile 1: dirt -->
+  <rect x="64" y="0" width="64" height="64" fill="#5c4b36"/>
+  <circle cx="80" cy="20" r="5" fill="#6a583f"/>
+  <circle cx="110" cy="44" r="6" fill="#50412e"/>
+  <circle cx="96" cy="54" r="4" fill="#6a583f"/>
+  <circle cx="116" cy="14" r="4" fill="#50412e"/>
+
+  <!-- tile 2: rubble -->
+  <rect x="128" y="0" width="64" height="64" fill="#6b6b63"/>
+  <circle cx="144" cy="18" r="5" fill="#79796f"/>
+  <circle cx="174" cy="40" r="6" fill="#5c5c54"/>
+  <circle cx="160" cy="52" r="4" fill="#79796f"/>
+  <circle cx="182" cy="12" r="4" fill="#5c5c54"/>
+</svg>

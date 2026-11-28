@@ -1,0 +1,98 @@
+[gd_resource type="Resource" script_class="MechData" format=3 uid="uid://df48h34i4u4er"]
+
+[ext_resource type="Script" uid="uid://cwns6v24s7vix" path="res://src/data/mech_data.gd" id="1"]
+[ext_resource type="Script" uid="uid://cpu7s6hisfx1u" path="res://src/data/mount_point_data.gd" id="2"]
+[ext_resource type="Script" uid="uid://chab15vlnnomm" path="res://src/data/hit_location_data.gd" id="3"]
+
+[sub_resource type="Resource" id="Resource_mount_hull"]
+script = ExtResource("2")
+id = &"hull"
+display_name = "Hull Plating"
+max_bulk = 2
+
+[sub_resource type="RectangleShape2D" id="Shape_leg"]
+size = Vector2(20, 8)
+
+[sub_resource type="Resource" id="Resource_hit_left_leg"]
+script = ExtResource("3")
+id = &"left_leg"
+display_name = "Left Leg"
+max_health = 30.0
+hitbox_shape = SubResource("Shape_leg")
+hitbox_offset = Vector2(-2, -18)
+on_destroyed = 1
+
+[sub_resource type="Resource" id="Resource_hit_right_leg"]
+script = ExtResource("3")
+id = &"right_leg"
+display_name = "Right Leg"
+max_health = 30.0
+hitbox_shape = SubResource("Shape_leg")
+hitbox_offset = Vector2(-2, 18)
+on_destroyed = 1
+
+[sub_resource type="RectangleShape2D" id="Shape_pod"]
+size = Vector2(14, 10)
+
+[sub_resource type="Resource" id="Resource_hit_left_pod"]
+script = ExtResource("3")
+id = &"left_pod"
+display_name = "Left Weapon Pod"
+hitbox_shape = SubResource("Shape_pod")
+hitbox_offset = Vector2(8, -12)
+attachment = 1
+on_destroyed = 3
+linked_weapon_mount = &"left_pod"
+
+[sub_resource type="Resource" id="Resource_hit_right_pod"]
+script = ExtResource("3")
+id = &"right_pod"
+display_name = "Right Weapon Pod"
+hitbox_shape = SubResource("Shape_pod")
+hitbox_offset = Vector2(8, 12)
+attachment = 1
+on_destroyed = 3
+linked_weapon_mount = &"right_pod"
+
+[sub_resource type="RectangleShape2D" id="Shape_core"]
+size = Vector2(18, 18)
+
+[sub_resource type="Resource" id="Resource_hit_core"]
+script = ExtResource("3")
+id = &"core"
+display_name = "Reactor Core"
+max_health = 40.0
+hitbox_shape = SubResource("Shape_core")
+hitbox_offset = Vector2(-4, 0)
+attachment = 1
+on_destroyed = 4
+
+[sub_resource type="Resource" id="Resource_mount_left_pod"]
+script = ExtResource("2")
+id = &"left_pod"
+display_name = "Left Weapon Pod"
+offset = Vector2(10, -12)
+
+[sub_resource type="Resource" id="Resource_mount_right_pod"]
+script = ExtResource("2")
+id = &"right_pod"
+display_name = "Right Weapon Pod"
+max_bulk = 2
+offset = Vector2(10, 12)
+
+[resource]
+script = ExtResource("1")
+id = &"vanguard"
+display_name = "VG-1 Vanguard"
+description = "Balanced scout chassis. Two weapon pods, modest power plant, quick on its feet."
+power_regen = 12.0
+move_speed = 240.0
+turn_speed = 5.0
+legs_turn_speed = 3.2
+acceleration = 1000.0
+brake_multiplier = 1.6
+carry_capacity = 60.0
+weapon_mounts = Array[ExtResource("2")]([SubResource("Resource_mount_left_pod"), SubResource("Resource_mount_right_pod")])
+armor_mounts = Array[ExtResource("2")]([SubResource("Resource_mount_hull")])
+hit_locations = Array[ExtResource("3")]([SubResource("Resource_hit_left_leg"), SubResource("Resource_hit_right_leg"), SubResource("Resource_hit_left_pod"), SubResource("Resource_hit_right_pod"), SubResource("Resource_hit_core")])
+sfx_footstep = &"mech_step"

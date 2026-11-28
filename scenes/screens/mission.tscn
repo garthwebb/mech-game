@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dtirac770jubk"]
+
+[ext_resource type="Script" uid="uid://ch2kw5fog2y0e" path="res://src/core/mission_controller.gd" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/maps/map_01.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/actors/player_mech.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="5"]
+
+[node name="Mission" type="Node2D" unique_id=1736317146]
+script = ExtResource("1")
+
+[node name="Map" parent="." unique_id=89633877 instance=ExtResource("2")]
+
+[node name="PlayerMech" parent="." unique_id=481650381 instance=ExtResource("3")]
+
+[node name="HUD" parent="." unique_id=192407691 instance=ExtResource("4")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5")]
